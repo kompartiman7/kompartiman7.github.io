@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="tr" data-phase="gunduz" data-mevsim="kis"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta name="generator" content="Astro v7.5.2"><meta name="theme-color" content="#f4ecdc"><!-- GitHub Pages özel başlık göndermez; başka sitelere giden bağlantılarda yalnızca alan adı paylaşılsın --><meta name="referrer" content="strict-origin-when-cross-origin"><title>Hikâyeler · kompartıman7</title><meta name="description" content="Yolda yazdığım kısa hikâyeler; kompartımanın penceresine sıkıştırılmış kâğıtlar."><link rel="canonical" href="https://kompartiman7.com/hikayeler/"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1"><meta name="author" content="makinist"><meta property="og:site_name" content="kompartıman7"><meta property="og:locale" content="tr_TR"><meta property="og:type" content="website"><meta property="og:title" content="Hikâyeler · kompartıman7"><meta property="og:description" content="Yolda yazdığım kısa hikâyeler; kompartımanın penceresine sıkıştırılmış kâğıtlar."><meta property="og:url" content="https://kompartiman7.com/hikayeler/"><meta property="og:image" content="https://kompartiman7.com/og/varsayilan.png"><meta property="og:image:alt" content="kompartıman7: tren kompartımanında bir kâşifin yol defteri"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Hikâyeler · kompartıman7"><meta name="twitter:description" content="Yolda yazdığım kısa hikâyeler; kompartımanın penceresine sıkıştırılmış kâğıtlar."><meta name="twitter:image" content="https://kompartiman7.com/og/varsayilan.png"><link rel="alternate" type="application/rss+xml" title="kompartıman7 RSS" href="https://kompartiman7.com/rss.xml"><link rel="sitemap" href="/sitemap-index.xml"><script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Hikâyeler","itemListElement":[]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"kompartıman7","item":"https://kompartiman7.com/"},{"@type":"ListItem","position":2,"name":"Hikâyeler","item":"https://kompartiman7.com/hikayeler/"}]}</script><!--
+      Sayfa boyanmadan önce: gündüz/gece (İstanbul göğüne göre, denemek için ?evre=gece),
+      sayfa geçişinin tıklanan noktadan açılması ve geçişi desteklemeyen tarayıcılar için yedek.
+    --><script>(function(){const mevsimAyari = "otomatik";
+
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        // Mevsim: site ayarlarında seçiliyse o, "otomatik"se İstanbul'da bugünün ayı (denemek için ?mevsim=kis).
+        // Metinlerdeki {mevsim} ve {yil} (data-jeton) sayfa yüklenince buna göre yazılır.
+        try {
+          var mi = new URLSearchParams(location.search).get('mevsim');
+          var ay = new Date(Date.now() + 3 * 36e5).getUTCMonth();
+          var mevsim = (mi && /^(ilkbahar|yaz|sonbahar|kis)$/.test(mi) && mi) ||
+            (mevsimAyari !== 'otomatik' ? mevsimAyari : ay === 11 || ay <= 1 ? 'kis' : ay <= 4 ? 'ilkbahar' : ay <= 7 ? 'yaz' : 'sonbahar');
+          d.dataset.mevsim = mevsim;
+          document.addEventListener('DOMContentLoaded', function () {
+            var ad = { ilkbahar: 'ilkbahar', yaz: 'yaz', sonbahar: 'sonbahar', kis: 'kış' }[mevsim];
+            var yil = String(new Date().getFullYear());
+            document.querySelectorAll('[data-jeton="mevsim"]').forEach(function (e) { e.textContent = ad; });
+            document.querySelectorAll('[data-jeton="yil"]').forEach(function (e) { e.textContent = yil; });
+          });
+        } catch (e) {}
+        // Gündüz / akşamüstü / gece: İstanbul göğünde güneşin o anki yüksekliğine göre, ziyaretçinin kendi
+        // saatiyle (Almanya'daki biri saat 17'de İstanbul'un saat 17'deki göğünü görür).
+        //   gece: güneş ufkun 7° altından aşağıda (alacakaranlık bitmiş, gerçekten karanlık; lambalar yanar)
+        //   şafak: sabah, -7° ile 7° arası · akşamüstü: öğleden sonra, 11° ile -7° arası · gündüz: geri kalanı
+        // Üst şeritteki düğmeyle elle seçilebilir (yalnızca bu tarayıcıda saklanır); denemek için ?evre=gece
+        window.kkOtoEvre = function () {
+          var s = new Date();
+          var r = Math.PI / 180, enl = 41.01 * r, boy = 28.98;
+          // ziyaretçinin duvar saati, İstanbul saatine (UTC+3) çevrilmiş an
+          var t = s.getTime() + (-s.getTimezoneOffset() - 180) * 60000;
+          var n = t / 864e5 - 10957.5; // J2000'den bu yana gün
+          var g = (357.529 + 0.98560028 * n) * r;
+          var L = (280.459 + 0.98564736 * n + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * r;
+          var e = (23.439 - 0.00000036 * n) * r;
+          var ra = Math.atan2(Math.cos(e) * Math.sin(L), Math.cos(L));
+          var dek = Math.asin(Math.sin(e) * Math.sin(L));
+          var H = ((18.697374558 + 24.06570982441908 * n) * 15 + boy) * r - ra;
+          var yuk = Math.asin(Math.sin(enl) * Math.sin(dek) + Math.cos(enl) * Math.cos(dek) * Math.cos(H)) / r;
+          var ogleden = Math.sin(H) > 0;
+          return yuk < -7 ? 'gece' : ogleden ? (yuk < 11 ? 'aksam' : 'gunduz') : yuk < 7 ? 'safak' : 'gunduz';
+        };
+        try {
+          var oto = window.kkOtoEvre();
+          var secim = null;
+          try { secim = localStorage.getItem('kk-evre'); } catch (e) {}
+          if (secim && !/^(gunduz|aksam|gece)$/.test(secim)) secim = null;
+          var istek = new URLSearchParams(location.search).get('evre');
+          d.dataset.phase = (istek && /^(safak|gunduz|aksam|gece)$/.test(istek) && istek) || secim || oto;
+          d.dataset.evreSecim = secim || 'otomatik';
+          var renk = { safak: '#f4ecdc', gunduz: '#f4ecdc', aksam: '#f4dcc0', gece: '#1e1c22' }[d.dataset.phase];
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', renk);
+        } catch (e) {}
+        if (!('onpagereveal' in window)) d.classList.add('no-vt');
+        // Bir önceki sayfada tıklanan nokta: yeni sayfa oradan açılır (global.css → view-transition).
+        window.addEventListener('pagereveal', function (e) {
+          try {
+            var o = JSON.parse(sessionStorage.getItem('kk-gecis') || 'null');
+            sessionStorage.removeItem('kk-gecis');
+            if (o && e.viewTransition) {
+              d.style.setProperty('--vx', o.x + '%');
+              d.style.setProperty('--vy', o.y + '%');
+            }
+          } catch (err) {}
+        });
+      })();
+    })();</script><link rel="stylesheet" href="/_astro/kitaplik.D1UWcbbS.css"><link rel="stylesheet" href="/_astro/BaseLayout.B_XniTom.css"></head><body style="--tone: var(--aksam)" data-kaplama="sade" data-panel><a class="skip-link" href="#icerik">İçeriğe geç</a><header class="site-header"><a class="brand" href="/" aria-label="kompartıman7 ana sayfa"><svg class="logo" viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 40c-5-3.4-11-4.2-18-3.2V17.6c7-1 13-.2 18 3.2 5-3.4 11-4.2 18-3.2v19.2c-7-1-13-.2-18 3.2z"></path><path d="M24 20.8V40"></path><path d="M10 24c3.6-.5 7-.1 10 1.2M10 29c3.6-.5 7-.1 10 1.2M28 25.2c3-1.3 6.4-1.7 10-1.2" stroke-width="1.6"></path></g><path class="logo-star" d="M24 4l1.8 6.2L32 12l-6.2 1.8L24 20l-1.8-6.2L16 12l6.2-1.8z" fill="var(--accent)"></path></svg><span>kompartıman<em>7</em></span></a><nav class="site-nav" aria-label="Bölümler" style="--n:4"><a href="/kutuphane/"><svg class="nav-ikon ni-kutuphane" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><path d="M2.5 20.5h19"></path><path d="M4.5 8.5h3.2v12H4.5zM7.7 6h3.6v14.5H7.7z" class="ni-dolgu"></path><path d="M4.5 11.5h3.2M7.7 9h3.6M7.7 17.5h3.6"></path><path class="ni-egik ni-vurgu" d="M13 9.2l3-.7 3.1 11.3-3 .7z"></path></g></svg><span>Kütüphane</span></a><a href="/karalamalar/"><svg class="nav-ikon ni-defter" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><path d="M5 3.5h13v17H5z" class="ni-dolgu"></path><path d="M3.5 7h3M3.5 11h3M3.5 15h3M9 8h6M9 11.5h5"></path><path class="ni-kalem ni-vurgu" d="M14 19.5l7-7 1.6 1.6-7 7-2.2.6z"></path></g></svg><span>Karalamalar</span></a><a href="/yolculuk/"><svg class="nav-ikon ni-tren" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><path d="M3 17.5V9h9v8.5zM12 11.5h5l3 3v3h-8z" class="ni-dolgu"></path><path d="M2 17.5h20M5.5 12h4M15 9V6.5h2.4V11"></path><circle cx="6.5" cy="19.5" r="1.6"></circle><circle cx="11.5" cy="19.5" r="1.6"></circle><circle cx="17.5" cy="19.5" r="1.6"></circle><path class="ni-duman ni-vurgu" d="M16 4.5c-1.2-1.6.8-2.6 2-1.6 1-1.4 3.2-.6 2.6 1"></path></g></svg><span>Yolculuk</span></a><a href="/hakkinda/"><svg class="nav-ikon ni-bilet" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g><path d="M2.5 7h19v3a2 2 0 0 0 0 4v3h-19v-3a2 2 0 0 0 0-4z" class="ni-dolgu"></path><path d="M16 7.5v9" stroke-dasharray="1.6 1.8"></path><path d="M6 10.5h6M6 13.5h4"></path><circle class="ni-vurgu" cx="18.8" cy="12" r="1"></circle></g></svg><span>Hakkımda</span></a></nav><button class="evre-dugme" type="button" data-evre-dugme aria-label="Görünüm: saatine göre. Değiştirmek için tıkla." title="Gündüz / akşamüstü / gece"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><g class="ev-gunes"><circle cx="16" cy="16" r="6"></circle><path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M6.8 25.2l2.8-2.8M22.4 9.6l2.8-2.8"></path></g><g class="ev-aksam"><path d="M9 21a7 7 0 0 1 14 0z"></path><path d="M4 21h24M7 25h18M16 6v4M7 11l2.4 2.4M25 11l-2.4 2.4"></path></g><g class="ev-ay"><path d="M20 5a11 11 0 1 0 7 19.5A9 9 0 0 1 20 5z"></path><path d="M24 8l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" class="ev-yildiz"></path></g></svg><span class="ev-oto" aria-hidden="true">oto</span><span class="evre-not" data-evre-not aria-live="polite"></span></button></header><main id="icerik"><header class="page-head shelf-head"><svg class="shelf-icon ill page-head-icon" viewBox="0 0 64 64" width="150" height="150" aria-hidden="true" style="stroke: currentColor"><g><path class="w-red" d="M10 22h44v28H10z" data-nd></path><path d="M10 22h44v28H10zM10 22l22 16 22-16M10 50l16-14M54 50L38 36"></path><path class="acc" d="M46 14l6 6-6 6-6-6z"></path><path d="M16 14h18M16 10h12" class="thin"></path></g></svg><div><p class="kicker hand">pencereye asılı kâğıtlar</p><h1>Hikâyeler</h1><p class="lead">Yolda yazdığım kısa hikâyeler; kompartımanın penceresine sıkıştırılmış kâğıtlar.</p><p class="page-count">0 yazı</p></div></header><section class="section log"><p class="empty hand">Bu sayfa henüz boş. Yol uzun.</p></section></main><footer class="site-footer"><svg class="footer-rail" viewBox="0 0 1600 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 9H1600M0 17H1600"></path></svg><div class="footer-inner"><p class="footer-motto hand">Çerez yok, takip yok, hesap yok. Bir kompartıman, bir defter, bir bilet.</p><nav aria-label="Alt bağlantılar"><a href="/kitaplar/">Kitap Notları</a><a href="/arsiv/">Arşiv</a><a href="/gizlilik/">Gizlilik</a><a href="/rss.xml">RSS</a></nav><p class="footer-copy">© 2026 makinist · kompartıman7</p></div></footer><script type="module" src="/_astro/BaseLayout.astro_astro_type_script_index_0_lang.x8fWGj1f.js"></script></body></html>

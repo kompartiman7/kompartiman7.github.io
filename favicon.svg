@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <!-- kompartıman7: açık kitap ve pusula yıldızı. Çizgisel, bu projeye özgü. -->
+  <rect x="1" y="1" width="46" height="46" rx="11" fill="#f3ebdb"/>
+  <g fill="none" stroke="#2a2420" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24 40c-5-3.4-11-4.2-18-3.2V17.6c7-1 13-.2 18 3.2 5-3.4 11-4.2 18-3.2v19.2c-7-1-13-.2-18 3.2z"/>
+    <path d="M24 20.8V40"/>
+  </g>
+  <path d="M24 4l1.8 6.2L32 12l-6.2 1.8L24 20l-1.8-6.2L16 12l6.2-1.8z" fill="#b4553a"/>
+</svg>
